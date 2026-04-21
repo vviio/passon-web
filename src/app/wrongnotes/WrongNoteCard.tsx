@@ -1,0 +1,67 @@
+'use client'
+
+import { useState } from 'react'
+import type { Question, Option } from '@/types/database'
+
+type Attempt = {
+  id: string
+  selected: number
+  created_at: string
+  question: Question & { options: Option[] }
+}
+
+export default function WrongNoteCard({ attempt }: { attempt: Attempt }) {
+  const [open, setOpen] = useState(false)
+  const q = attempt.question
+  const opts = [...q.options].sort((a, b) => a.option_number - b.option_number)
+  const labels = ['①', '②', '③', '④', '⑤']
+
+  return (
+    <div className="bg-white rounded-2xl shadow-sm border overflow-hidden">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full text-left p-5 flex items-start justify-between gap-4"
+      >
+        <div className="flex-1">
+          <p className="text-xs text-gray-400 mb-1">
+            {q.year}년 · 문제 {q.question_number}
+          </p>
+          <p className="text-sm leading-6 line-clamp-2">{q.question_text}</p>
+        </div>
+        <span className="text-gray-400 text-lg mt-0.5">{open ? '▲' : '▼'}</span>
+      </button>
+
+      {open && (
+        <div className="px-5 pb-5 space-y-3 border-t pt-4">
+          {/* 보기 목록 */}
+          <div className="space-y-2">
+            {opts.map((opt) => {
+              const isMyAnswer = opt.option_number === attempt.selected
+              const isCorrect = opt.is_correct
+
+              let style = 'text-gray-700'
+              if (isCorrect) style = 'text-green-700 font-semibold'
+              else if (isMyAnswer) style = 'text-red-500 line-through'
+
+              return (
+                <p key={opt.option_number} className={`text-sm ${style}`}>
+                  {labels[opt.option_number - 1]} {opt.option_text}
+                  {isCorrect && ' ✓'}
+                  {isMyAnswer && !isCorrect && ' (내 선택)'}
+                </p>
+              )
+            })}
+          </div>
+
+          {/* 해설 */}
+          {q.explanation && (
+            <div className="bg-blue-50 rounded-xl p-3 text-sm text-blue-800 leading-6">
+              <p className="font-semibold mb-1">해설</p>
+              <p className="whitespace-pre-wrap">{q.explanation}</p>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
