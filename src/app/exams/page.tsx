@@ -5,18 +5,16 @@ export default async function ExamsPage() {
   const supabase = await createClient()
 
   const { data, error } = await supabase
-    .from('questions')
-    .select('year, exam_id')
-    .order('year', { ascending: false })
-    .order('exam_id', { ascending: true })
+    .from('exams')
+    .select('year, subject')
 
-  if (error) {
-    return <main className="p-8 text-red-600">에러: {error.message}</main>
-  }
+  if (error) return <main className="p-8 text-red-600">에러: {error.message}</main>
+  if (!data || data.length === 0) return <main className="p-8 text-gray-400">데이터가 없습니다.</main>
 
-  const grouped = data.reduce<Record<number, number[]>>((acc, row) => {
-    if (!acc[row.year]) acc[row.year] = []
-    if (!acc[row.year].includes(row.exam_id)) acc[row.year].push(row.exam_id)
+  // 연도별 집계
+  const grouped = data.reduce<Record<number, Set<string>>>((acc, row) => {
+    if (!acc[row.year]) acc[row.year] = new Set()
+    acc[row.year].add(row.subject)
     return acc
   }, {})
 
@@ -24,33 +22,22 @@ export default async function ExamsPage() {
 
   return (
     <main className="min-h-screen bg-gray-50 p-6 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold mb-8">시험 목록</h1>
-      {years.map((year) => (
-        <section key={year} className="mb-10">
-          <h2 className="text-lg font-semibold text-gray-500 mb-3">{year}년</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {grouped[year].map((examId, i) => (
-              <div key={examId} className="bg-white rounded-xl border shadow-sm p-4 flex items-center justify-between">
-                <span className="text-sm font-medium">{i + 1}회차</span>
-                <div className="flex gap-2">
-                  <Link
-                    href={`/solve/${examId}`}
-                    className="px-3 py-1.5 text-xs border rounded-lg hover:bg-gray-50"
-                  >
-                    학습 모드
-                  </Link>
-                  <Link
-                    href={`/exam-mode/${examId}`}
-                    className="px-3 py-1.5 text-xs bg-black text-white rounded-lg hover:bg-gray-800"
-                  >
-                    시험 모드
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
+      <h1 className="text-2xl font-bold mb-6">시험 목록</h1>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        {years.map((year) => {
+          const subjectCount = grouped[year].size
+          return (
+            <Link
+              key={year}
+              href={`/exams/${year}`}
+              className="bg-white rounded-2xl border shadow-sm p-5 hover:shadow-md transition-shadow"
+            >
+              <p className="text-xl font-bold">{year}년</p>
+              <p className="text-sm text-gray-400 mt-1">{subjectCount}과목</p>
+            </Link>
+          )
+        })}
+      </div>
     </main>
   )
 }
