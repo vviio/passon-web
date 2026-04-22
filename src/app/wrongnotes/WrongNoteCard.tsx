@@ -20,7 +20,7 @@ type Attempt = {
   question: Question
 }
 
-export default function WrongNoteCard({ attempt }: { attempt: Attempt }) {
+export default function WrongNoteCard({ attempt, wrongCount }: { attempt: Attempt; wrongCount: number }) {
   const [open, setOpen] = useState(false)
   const q = attempt.question
   const opts = [...q.options].sort((a, b) => a.option_number - b.option_number)
@@ -33,7 +33,14 @@ export default function WrongNoteCard({ attempt }: { attempt: Attempt }) {
         className="w-full text-left p-5 flex items-start justify-between gap-4"
       >
         <div className="flex-1">
-          <p className="text-xs text-gray-400 mb-1">문제 {q.question_number}</p>
+          <div className="flex items-center gap-2 mb-1">
+              <p className="text-xs text-gray-400">문제 {q.question_number}</p>
+              {wrongCount > 1 && (
+                <span className="text-xs bg-red-100 text-red-600 rounded-full px-2 py-0.5">
+                  {wrongCount}번 틀림
+                </span>
+              )}
+            </div>
           <p className="text-sm leading-6 line-clamp-2">{q.question_text}</p>
         </div>
         <span className="text-gray-400 shrink-0 mt-0.5">{open ? '▲' : '▼'}</span>

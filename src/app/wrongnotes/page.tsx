@@ -29,6 +29,13 @@ export default async function WrongNotesPage() {
 
   if (error) return <main className="p-8 text-red-600">에러: {error.message}</main>
 
+  // question_id 기준 오답 횟수 집계
+  const wrongCount = (data ?? []).reduce<Record<number, number>>((acc, a) => {
+    const qid = (a.question as any)?.id
+    if (qid) acc[qid] = (acc[qid] ?? 0) + 1
+    return acc
+  }, {})
+
   // question_id 기준 중복 제거 (가장 최근 오답만)
   const seen = new Set<number>()
   const unique = (data ?? []).filter((a) => {
@@ -40,7 +47,7 @@ export default async function WrongNotesPage() {
 
   // 과목별 그룹핑
   type Attempt = typeof unique[number]
-  const grouped = unique.reduce<Record<string, { label: string; href: string; items: Attempt[] }>>((acc, a) => {
+  const grouped = unique.reduce<Record<string, { label: string; href: string; items: (Attempt & { wrongCount: number })[] }>>((acc, a) => {
     const exam = (a.question as any)?.exam
     if (!exam) return acc
     const key = `${exam.year}-${exam.round}-${exam.subject}`
@@ -51,7 +58,7 @@ export default async function WrongNotesPage() {
         items: [],
       }
     }
-    acc[key].items.push(a)
+    acc[key].items.push({ ...a, wrongCount: wrongCount[(a.question as any)?.id] ?? 1 })
     return acc
   }, {})
 
@@ -84,7 +91,7 @@ export default async function WrongNotesPage() {
               </div>
               <div className="space-y-3">
                 {group.items.map((attempt) => (
-                  <WrongNoteCard key={attempt.id} attempt={attempt as any} />
+                  <WrongNoteCard key={attempt.id} attempt={attempt as any} wrongCount={(attempt as any).wrongCount} />
                 ))}
               </div>
             </section>
