@@ -1,13 +1,23 @@
 'use client'
 
 import { useState } from 'react'
-import type { Question, Option } from '@/types/database'
+import type { Option } from '@/types/database'
 
+type Exam = { year: number; round: string; subject: string }
+type Question = {
+  id: number
+  question_number: number
+  question_text: string
+  answer: number
+  explanation: string | null
+  exam: Exam | null
+  options: Option[]
+}
 type Attempt = {
   id: string
   selected: number
   created_at: string
-  question: Question & { options: Option[] }
+  question: Question
 }
 
 export default function WrongNoteCard({ attempt }: { attempt: Attempt }) {
@@ -23,26 +33,21 @@ export default function WrongNoteCard({ attempt }: { attempt: Attempt }) {
         className="w-full text-left p-5 flex items-start justify-between gap-4"
       >
         <div className="flex-1">
-          <p className="text-xs text-gray-400 mb-1">
-            {q.year}년 · 문제 {q.question_number}
-          </p>
+          <p className="text-xs text-gray-400 mb-1">문제 {q.question_number}</p>
           <p className="text-sm leading-6 line-clamp-2">{q.question_text}</p>
         </div>
-        <span className="text-gray-400 text-lg mt-0.5">{open ? '▲' : '▼'}</span>
+        <span className="text-gray-400 shrink-0 mt-0.5">{open ? '▲' : '▼'}</span>
       </button>
 
       {open && (
-        <div className="px-5 pb-5 space-y-3 border-t pt-4">
-          {/* 보기 목록 */}
+        <div className="px-5 pb-5 border-t pt-4 space-y-3">
           <div className="space-y-2">
             {opts.map((opt) => {
               const isMyAnswer = opt.option_number === attempt.selected
               const isCorrect = opt.is_correct
-
-              let style = 'text-gray-700'
+              let style = 'text-gray-600'
               if (isCorrect) style = 'text-green-700 font-semibold'
               else if (isMyAnswer) style = 'text-red-500 line-through'
-
               return (
                 <p key={opt.option_number} className={`text-sm ${style}`}>
                   {labels[opt.option_number - 1]} {opt.option_text}
@@ -52,10 +57,8 @@ export default function WrongNoteCard({ attempt }: { attempt: Attempt }) {
               )
             })}
           </div>
-
-          {/* 해설 */}
           {q.explanation && (
-            <div className="bg-blue-50 rounded-xl p-3 text-sm text-blue-800 leading-6">
+            <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 text-xs text-blue-800 leading-5">
               <p className="font-semibold mb-1">해설</p>
               <p className="whitespace-pre-wrap">{q.explanation}</p>
             </div>
