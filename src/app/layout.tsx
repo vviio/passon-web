@@ -1,39 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
-import Nav from "@/components/Nav";
-import Header from "@/components/Header";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 
 export const metadata: Metadata = {
-  title: "PassOn",
-  description: "공무원 기출문제 풀이 서비스",
+  title: "PassOn — 공무원 기출문제",
+  description: "국가직·지방직 9급 기출문제를 스마트하게 풀자",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col pb-16">
-        <Header />
-        {children}
-        <Nav />
-      </body>
+    <html lang="ko" className={`${geist.variable} h-full antialiased`}>
+      <body className="min-h-full bg-background text-foreground">{children}</body>
     </html>
   );
 }

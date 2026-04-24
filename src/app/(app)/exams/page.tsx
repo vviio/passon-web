@@ -21,19 +21,19 @@ export default async function ExamsPage() {
   const years = Object.keys(grouped).map(Number).sort((a, b) => b - a)
 
   return (
-    <main className="min-h-screen bg-gray-50 p-6 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold mb-6">시험 목록</h1>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+    <main className="p-5 max-w-lg mx-auto">
+      <h1 className="text-lg font-bold mb-4">시험 목록</h1>
+      <div className="grid grid-cols-3 gap-3">
         {years.map((year) => {
           const subjectCount = grouped[year].size
           return (
             <Link
               key={year}
               href={`/exams/${year}`}
-              className="bg-white rounded-2xl border shadow-sm p-5 hover:shadow-md transition-shadow"
+              className="bg-white rounded-2xl border shadow-sm p-4 hover:border-orange-400 hover:shadow-md transition-all"
             >
-              <p className="text-xl font-bold">{year}년</p>
-              <p className="text-sm text-gray-400 mt-1">{subjectCount}과목</p>
+              <p className="text-lg font-bold">{year}</p>
+              <p className="text-xs text-gray-400 mt-0.5">{subjectCount}과목</p>
             </Link>
           )
         })}
