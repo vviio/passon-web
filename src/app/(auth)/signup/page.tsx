@@ -4,6 +4,9 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 
 export default function SignupPage() {
   const router = useRouter()
@@ -35,29 +38,50 @@ export default function SignupPage() {
           <p className="text-white/40 text-sm mt-2">무료로 시작하세요</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <input
-            type="email" required placeholder="이메일"
-            value={email} onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-white/30 outline-none focus:border-[#f97316]/60 focus:ring-1 focus:ring-[#f97316]/40 transition-colors"
-          />
-          <input
-            type="password" required minLength={8} placeholder="비밀번호 (8자 이상)"
-            value={password} onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-white/30 outline-none focus:border-[#f97316]/60 focus:ring-1 focus:ring-[#f97316]/40 transition-colors"
-          />
-          <input
-            type="text" required placeholder="닉네임"
-            value={nickname} onChange={(e) => setNickname(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-white/30 outline-none focus:border-[#f97316]/60 focus:ring-1 focus:ring-[#f97316]/40 transition-colors"
-          />
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="email" className="text-white/70">이메일</Label>
+            <Input
+              id="email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#f97316]/40 focus-visible:border-[#f97316]/60"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="password" className="text-white/70">비밀번호</Label>
+            <Input
+              id="password"
+              type="password"
+              required
+              minLength={8}
+              placeholder="8자 이상"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#f97316]/40 focus-visible:border-[#f97316]/60"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="nickname" className="text-white/70">닉네임</Label>
+            <Input
+              id="nickname"
+              type="text"
+              required
+              placeholder="닉네임"
+              value={nickname}
+              onChange={(e) => setNickname(e.target.value)}
+              className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#f97316]/40 focus-visible:border-[#f97316]/60"
+            />
+          </div>
+
           {error && <p className="text-red-400 text-xs px-1">{error}</p>}
-          <button
-            type="submit" disabled={loading}
-            className="w-full bg-[#f97316] hover:bg-[#ea6d0c] disabled:opacity-50 text-white font-semibold py-3 rounded-xl text-sm transition-colors mt-1"
-          >
+
+          <Button type="submit" disabled={loading} className="w-full mt-1">
             {loading ? '가입 중...' : '가입하기'}
-          </button>
+          </Button>
         </form>
 
         <p className="text-center text-sm text-white/30 mt-6">

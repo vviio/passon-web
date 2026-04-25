@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
-import SolveClient from '@/app/solve/[examId]/SolveClient'
+import SolveClient from '@/app/(app)/solve/[examId]/SolveClient'
 
 export default async function SubjectPage({
   params,

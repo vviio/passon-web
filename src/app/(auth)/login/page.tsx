@@ -4,6 +4,9 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -27,7 +30,6 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen bg-[#0a0a0a] text-white flex flex-col items-center justify-center p-6">
       <div className="w-full max-w-sm">
-        {/* 로고 */}
         <div className="text-center mb-10">
           <Link href="/" className="text-2xl font-bold tracking-tight">
             Pass<span className="text-[#f97316]">On</span>
@@ -35,24 +37,37 @@ export default function LoginPage() {
           <p className="text-white/40 text-sm mt-2">공무원 기출문제 풀이</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3">
-          <input
-            type="email" required placeholder="이메일"
-            value={email} onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-white/30 outline-none focus:border-[#f97316]/60 focus:ring-1 focus:ring-[#f97316]/40 transition-colors"
-          />
-          <input
-            type="password" required placeholder="비밀번호"
-            value={password} onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm placeholder-white/30 outline-none focus:border-[#f97316]/60 focus:ring-1 focus:ring-[#f97316]/40 transition-colors"
-          />
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="email" className="text-white/70">이메일</Label>
+            <Input
+              id="email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#f97316]/40 focus-visible:border-[#f97316]/60"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="password" className="text-white/70">비밀번호</Label>
+            <Input
+              id="password"
+              type="password"
+              required
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:ring-[#f97316]/40 focus-visible:border-[#f97316]/60"
+            />
+          </div>
+
           {error && <p className="text-red-400 text-xs px-1">{error}</p>}
-          <button
-            type="submit" disabled={loading}
-            className="w-full bg-[#f97316] hover:bg-[#ea6d0c] disabled:opacity-50 text-white font-semibold py-3 rounded-xl text-sm transition-colors mt-1"
-          >
+
+          <Button type="submit" disabled={loading} className="w-full mt-1">
             {loading ? '로그인 중...' : '로그인'}
-          </button>
+          </Button>
         </form>
 
         <p className="text-center text-sm text-white/30 mt-6">

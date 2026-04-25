@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
+import Link from 'next/link'
 import WrongNoteCard from './WrongNoteCard'
 
 export default async function WrongNotesPage() {
@@ -68,7 +69,17 @@ export default async function WrongNotesPage() {
     <main className="min-h-screen bg-gray-50 p-6 max-w-2xl mx-auto">
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-2xl font-bold">오답노트</h1>
-        <span className="text-sm text-gray-400">총 {unique.length}문제</span>
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-gray-400">총 {unique.length}문제</span>
+          {unique.length > 0 && (
+            <Link
+              href="/wrongnotes/retry"
+              className="text-sm bg-black text-white rounded-xl px-4 py-1.5 hover:bg-gray-800 transition-colors"
+            >
+              전체 다시 풀기
+            </Link>
+          )}
+        </div>
       </div>
 
       {groups.length === 0 ? (

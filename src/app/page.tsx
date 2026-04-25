@@ -71,8 +71,12 @@ export default async function LandingPage() {
       </section>
 
       {/* 하단 */}
-      <footer className="text-center text-xs text-white/20 pb-8">
-        © 2025 PassOn
+      <footer className="text-center text-xs text-white/20 pb-8 space-y-2">
+        <p>© 2026 PassOn. All rights reserved.</p>
+        <div className="flex justify-center gap-4">
+          <a href="/terms" className="hover:text-white/50 transition-colors">이용약관</a>
+          <a href="/privacy" className="hover:text-white/50 transition-colors">개인정보처리방침</a>
+        </div>
       </footer>
     </main>
   )
