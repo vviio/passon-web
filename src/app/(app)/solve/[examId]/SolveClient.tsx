@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import ExplanationView from '@/components/ExplanationView'
 import OptionButton from '@/components/OptionButton'
 import type { Question } from '@/types/database'
 import { saveAttempt } from '@/app/actions/attempts'
@@ -112,7 +113,7 @@ export default function SolveClient({ questions, examId }: Props) {
       {isChecked && q.explanation && (
         <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-4 text-sm text-blue-800 leading-6">
           <p className="font-semibold mb-1">해설</p>
-          <p className="whitespace-pre-wrap">{q.explanation}</p>
+          <ExplanationView text={q.explanation} />
         </div>
       )}
 

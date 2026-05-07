@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
+import ExplanationView from '@/components/ExplanationView'
 import OptionButton from '@/components/OptionButton'
 import type { Question } from '@/types/database'
 import { saveAttempt } from '@/app/actions/attempts'
@@ -104,7 +105,7 @@ export default function ExamModeClient({ questions, examId }: Props) {
               </div>
               {r.question.explanation && (
                 <div className="mt-3 bg-blue-50 rounded-lg p-3 text-xs text-blue-800 leading-5">
-                  {r.question.explanation}
+                  <ExplanationView text={r.question.explanation} />
                 </div>
               )}
             </div>

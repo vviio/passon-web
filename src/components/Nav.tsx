@@ -19,7 +19,7 @@ export default function Nav() {
           <Link
             key={href}
             href={href}
-            className={`flex flex-col items-center gap-1 px-6 ${active ? 'text-[#f97316]' : 'text-gray-400'}`}
+            className={`flex flex-col items-center gap-1 px-6 ${active ? 'text-brand' : 'text-gray-400'}`}
           >
             <span className="text-lg leading-none">{icon}</span>
             <span className="text-[10px] font-medium">{label}</span>

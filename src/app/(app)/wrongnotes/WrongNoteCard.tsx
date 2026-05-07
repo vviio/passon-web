@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import ExplanationView from '@/components/ExplanationView'
 import type { Option } from '@/types/database'
 
 type Exam = { year: number; round: string; subject: string }
@@ -67,7 +68,7 @@ export default function WrongNoteCard({ attempt, wrongCount }: { attempt: Attemp
           {q.explanation && (
             <div className="bg-blue-50 border border-blue-100 rounded-xl p-3 text-xs text-blue-800 leading-5">
               <p className="font-semibold mb-1">해설</p>
-              <p className="whitespace-pre-wrap">{q.explanation}</p>
+              <ExplanationView text={q.explanation} />
             </div>
           )}
         </div>

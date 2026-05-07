@@ -45,7 +45,7 @@ export function Hero() {
         </div>
 
         {/* 핸드폰 mockup 자리 — 앱 출시 후 스크린샷으로 교체 */}
-        <div className="relative aspect-[9/16] max-w-xs mx-auto">
+        <div className="hidden md:block relative aspect-[9/16] max-w-xs mx-auto">
           <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-brand-light to-white border-8 border-ink shadow-2xl" />
           <div className="absolute inset-4 rounded-[2rem] bg-white flex items-center justify-center text-ink-muted text-sm text-center">
             앱 화면 스크린샷
